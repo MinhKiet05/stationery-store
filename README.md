@@ -357,8 +357,11 @@ Chưa có danh sách thành viên/MSSV/phân công được xác nhận. Nhóm c
 
 | Họ và tên | MSSV | Phần việc |
 |---|---|---|
-| Cần nhóm bổ sung | Cần nhóm bổ sung | Cần nhóm xác nhận |
-
+| Trần Huỳnh Minh Kiệt | 23696901 | AI, Login, Reset password |
+| Nguyễn Huy Hoàng | 23679011 | Chi tiết sản phẩm, luồng giờ hàng-thanh toán |
+| Trần Hiếu | 23710931 | Model,đánh giá sản phẩm, trả hàng |
+| Nguyễn Tiến Đạt | 23683961 | Danh mục sản phẩm, Dashboard |
+| Đinh Tấn Khiêm | 23697291 | Nhà cung cấp, Nhãn sản phẩm |
 ## Tài liệu đồ án
 
 - [Báo cáo nghiệm thu và checklist giảng viên](docs/SUBMISSION_AUDIT.md).
