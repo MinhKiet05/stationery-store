@@ -13,3 +13,6 @@
 **/.venv/
 # Local dependency cache
 .cache/
+node_modules/
+*.log
+*.postman_environment.local.json
