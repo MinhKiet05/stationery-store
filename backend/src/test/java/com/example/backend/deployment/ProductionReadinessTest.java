@@ -42,6 +42,19 @@ class ProductionReadinessTest {
     @Autowired com.example.backend.services.ProductService productService;
 
     @Test
+    void openApiAndSwaggerArePublicAndDescribeBearerAuthentication() throws Exception {
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
+                .andExpect(jsonPath("$.security[0].bearerAuth").isArray())
+                .andExpect(jsonPath("$.paths['/api/auth/login'].post.security").isEmpty())
+                .andExpect(jsonPath("$.paths['/api/products'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/users/me'].get").exists());
+        mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());
+        mvc.perform(get("/api/users/me")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/admin/users")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void flywayInitializesSchemaBeforeHibernateValidationAndDoesNotRepeatMigrations() {
         assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("6");
         assertThat(flyway.migrate().migrationsExecuted).isZero();

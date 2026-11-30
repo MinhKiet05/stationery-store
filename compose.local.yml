@@ -1,0 +1,40 @@
+# Standalone local stack; deliberately separate from the existing vector-only compose.
+# Run from repository root with --env-file backend/.env.
+name: stationerystore-local
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: stationery_store
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME in backend/.env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in backend/.env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - local_store:/var/lib/postgresql/data
+      - ./docker/local-init.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d stationery_store"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  backend:
+    profiles: [app]
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/stationery_store
+      DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in backend/.env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in backend/.env}
+      JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?Set JWT_SECRET_BASE64 in backend/.env}
+      FRONTEND_URL: http://localhost:5173
+      AI_ENABLED: "false"
+      REDIS_ENABLED: "false"
+      PORT: "10000"
+    ports:
+      - "127.0.0.1:10000:10000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  local_store:
